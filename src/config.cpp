@@ -453,7 +453,7 @@ bool Config::configure3DM(RosNodeType* node)
   }
   else
   {
-    MICROSTRAIN_INFO(node_, "Note: The device does not support the GPIO config command");
+    MICROSTRAIN_DEBUG(node_, "Note: The device does not support the GPIO config command");
   }
 
   // Set PPS source
@@ -468,7 +468,7 @@ bool Config::configure3DM(RosNodeType* node)
   }
   else
   {
-    MICROSTRAIN_INFO(node_, "Note: The device does not support the PPS source command");
+    MICROSTRAIN_DEBUG(node_, "Note: The device does not support the PPS source command");
   }
 
   // Hardware odometer configuration
@@ -484,7 +484,7 @@ bool Config::configure3DM(RosNodeType* node)
   }
   else
   {
-    MICROSTRAIN_INFO(node_, "Note: The device does not support the odometer settings command");
+    MICROSTRAIN_DEBUG(node_, "Note: The device does not support the odometer settings command");
   }
 
   // Support channel setup
@@ -521,7 +521,7 @@ bool Config::configure3DM(RosNodeType* node)
     }
     else
     {
-      MICROSTRAIN_INFO(node_, "Note: The device does not support the factory streaming channels setup command");
+      MICROSTRAIN_DEBUG(node_, "Note: The device does not support the factory streaming channels setup command");
       if (raw_file_include_support_data_)
       {
         MICROSTRAIN_ERROR(node_, "Could not configure support data even though it was requested. Exiting...");
@@ -564,7 +564,7 @@ bool Config::configure3DM(RosNodeType* node)
   }
   else
   {
-    MICROSTRAIN_INFO(node_, "Note: The device does not support the SBAS settings command");
+    MICROSTRAIN_DEBUG(node_, "Note: The device does not support the SBAS settings command");
   }
 
   // NMEA Message format
@@ -625,7 +625,7 @@ bool Config::configure3DM(RosNodeType* node)
   }
   else
   {
-    MICROSTRAIN_INFO(node_, "Note: The device does not support the nmea message format command");
+    MICROSTRAIN_DEBUG(node_, "Note: The device does not support the nmea message format command");
   }
 
   // Low pass filter settings.
@@ -652,12 +652,12 @@ bool Config::configure3DM(RosNodeType* node)
           const float low_pass_filter_frequency = std::get<3>(low_pass_filter_entry);
           if (supports_low_pass_filter_settings)
           {
-            MICROSTRAIN_INFO(node_, "Configuring low pass filter with:");
-            MICROSTRAIN_INFO(node_, "  descriptor_set = 0x%02x", mip::data_sensor::DESCRIPTOR_SET);
-            MICROSTRAIN_INFO(node_, "  field_descriptor = 0x%02x", low_pass_filter_field_descriptor);
-            MICROSTRAIN_INFO(node_, "  enable = %d", low_pass_filter_enable);
-            MICROSTRAIN_INFO(node_, "  manual = %d", !low_pass_filter_auto);
-            MICROSTRAIN_INFO(node_, "  frequency = %f", low_pass_filter_frequency);
+            MICROSTRAIN_DEBUG(node_, "Configuring low pass filter with:");
+            MICROSTRAIN_DEBUG(node_, "  descriptor_set = 0x%02x", mip::data_sensor::DESCRIPTOR_SET);
+            MICROSTRAIN_DEBUG(node_, "  field_descriptor = 0x%02x", low_pass_filter_field_descriptor);
+            MICROSTRAIN_DEBUG(node_, "  enable = %d", low_pass_filter_enable);
+            MICROSTRAIN_DEBUG(node_, "  manual = %d", !low_pass_filter_auto);
+            MICROSTRAIN_DEBUG(node_, "  frequency = %f", low_pass_filter_frequency);
             if (!(mip_cmd_result = mip::commands_3dm::writeLowpassFilter(*mip_device_, mip::data_sensor::DESCRIPTOR_SET, low_pass_filter_field_descriptor, low_pass_filter_enable, !low_pass_filter_auto, low_pass_filter_frequency)))
             {
               MICROSTRAIN_MIP_SDK_ERROR(node_, mip_cmd_result, "Failed to configure low pass filter settings");
@@ -666,11 +666,11 @@ bool Config::configure3DM(RosNodeType* node)
           }
           else
           {
-            MICROSTRAIN_INFO(node_, "Configuring low pass filter with:");
-            MICROSTRAIN_INFO(node_, "  field_descriptor = 0x%02x", low_pass_filter_field_descriptor);
-            MICROSTRAIN_INFO(node_, "  enable = %d", low_pass_filter_enable);
-            MICROSTRAIN_INFO(node_, "  manual = %d", !low_pass_filter_auto);
-            MICROSTRAIN_INFO(node_, "  frequency = %u", static_cast<uint16_t>(std::round(low_pass_filter_frequency)));
+            MICROSTRAIN_DEBUG(node_, "Configuring low pass filter with:");
+            MICROSTRAIN_DEBUG(node_, "  field_descriptor = 0x%02x", low_pass_filter_field_descriptor);
+            MICROSTRAIN_DEBUG(node_, "  enable = %d", low_pass_filter_enable);
+            MICROSTRAIN_DEBUG(node_, "  manual = %d", !low_pass_filter_auto);
+            MICROSTRAIN_DEBUG(node_, "  frequency = %u", static_cast<uint16_t>(std::round(low_pass_filter_frequency)));
             if (!(mip_cmd_result = mip::commands_3dm::writeImuLowpassFilter(*mip_device_, low_pass_filter_field_descriptor, low_pass_filter_enable, !low_pass_filter_auto, static_cast<uint16_t>(std::round(low_pass_filter_frequency)), 0)))
             {
               MICROSTRAIN_MIP_SDK_ERROR(node_, mip_cmd_result, "Failed to configure low pass filter settings");
@@ -680,7 +680,7 @@ bool Config::configure3DM(RosNodeType* node)
         }
         else
         {
-          MICROSTRAIN_INFO(node_, "Note: The device does not support low pass filter for 0x%02x%02x", mip::data_sensor::DESCRIPTOR_SET, low_pass_filter_field_descriptor);
+          MICROSTRAIN_DEBUG(node_, "Note: The device does not support low pass filter for 0x%02x%02x", mip::data_sensor::DESCRIPTOR_SET, low_pass_filter_field_descriptor);
         }
       }
     }
@@ -691,7 +691,7 @@ bool Config::configure3DM(RosNodeType* node)
   }
   else
   {
-    MICROSTRAIN_INFO(node_, "Note: The device does not support the low pass filter settings command");
+    MICROSTRAIN_DEBUG(node_, "Note: The device does not support the low pass filter settings command");
   }
 
   return true;
@@ -928,7 +928,7 @@ bool Config::configureFilter(RosNodeType* node)
   }
   else
   {
-    MICROSTRAIN_INFO(node_, "Note: The device does not support the vehicle dynamics mode command.");
+    MICROSTRAIN_DEBUG(node_, "Note: The device does not support the vehicle dynamics mode command.");
   }
 
   // Set GNSS aiding source control
@@ -973,7 +973,7 @@ bool Config::configureFilter(RosNodeType* node)
   }
   else
   {
-    MICROSTRAIN_INFO(node_, "Note: The device does not support the heading source command.");
+    MICROSTRAIN_DEBUG(node_, "Note: The device does not support the heading source command.");
   }
 
   // Set the filter autoinitialization, if suppored
@@ -988,7 +988,7 @@ bool Config::configureFilter(RosNodeType* node)
   }
   else
   {
-    MICROSTRAIN_INFO(node_, "Note: The device does not support the filter autoinitialization command.");
+    MICROSTRAIN_DEBUG(node_, "Note: The device does not support the filter autoinitialization command.");
   }
 
   // Set the filter adaptive settings
@@ -1003,7 +1003,7 @@ bool Config::configureFilter(RosNodeType* node)
   }
   else
   {
-    MICROSTRAIN_INFO(node_, "Note: The device does not support the filter adaptive settings command.");
+    MICROSTRAIN_DEBUG(node_, "Note: The device does not support the filter adaptive settings command.");
   }
 
   // Set the filter aiding settings
@@ -1019,7 +1019,7 @@ bool Config::configureFilter(RosNodeType* node)
   }
   else
   {
-    MICROSTRAIN_INFO(node_, "Note: The device does not support the filter aiding command.");
+    MICROSTRAIN_DEBUG(node_, "Note: The device does not support the filter aiding command.");
   }
 
   // Set the filter speed lever arm
@@ -1044,7 +1044,7 @@ bool Config::configureFilter(RosNodeType* node)
   }
   else
   {
-    MICROSTRAIN_INFO(node_, "Note: The device does not support the filter speed lever arm command.");
+    MICROSTRAIN_DEBUG(node_, "Note: The device does not support the filter speed lever arm command.");
   }
 
   // Set the wheeled vehicle constraint
@@ -1059,7 +1059,7 @@ bool Config::configureFilter(RosNodeType* node)
   }
   else
   {
-    MICROSTRAIN_INFO(node_, "Note: The device does not support the wheeled vehicle constraint command.");
+    MICROSTRAIN_DEBUG(node_, "Note: The device does not support the wheeled vehicle constraint command.");
   }
 
   // Set the vertical gyro constraint
@@ -1074,7 +1074,7 @@ bool Config::configureFilter(RosNodeType* node)
   }
   else
   {
-    MICROSTRAIN_INFO(node_, "Note: The device does not support the vertical gyro constraint command.");
+    MICROSTRAIN_DEBUG(node_, "Note: The device does not support the vertical gyro constraint command.");
   }
 
   // Set the GNSS antenna calibration settings
@@ -1089,7 +1089,7 @@ bool Config::configureFilter(RosNodeType* node)
   }
   else
   {
-    MICROSTRAIN_INFO(node_, "Note: The device does not support the GNSS antenna calibration command.");
+    MICROSTRAIN_DEBUG(node_, "Note: The device does not support the GNSS antenna calibration command.");
   }
 
   // Set the filter initialization settings
@@ -1116,7 +1116,7 @@ bool Config::configureFilter(RosNodeType* node)
   }
   else
   {
-    MICROSTRAIN_INFO(node_, "Note: The device does not support the next-gen filter initialization command.");
+    MICROSTRAIN_DEBUG(node_, "Note: The device does not support the next-gen filter initialization command.");
   }
 
   // Sensor to vehicle configuration
@@ -1249,7 +1249,7 @@ bool Config::configureFilter(RosNodeType* node)
   }
   else
   {
-    MICROSTRAIN_INFO(node_, "Note: The device does not support the reference point lever arm command");
+    MICROSTRAIN_DEBUG(node_, "Note: The device does not support the reference point lever arm command");
   }
 
   return true;
