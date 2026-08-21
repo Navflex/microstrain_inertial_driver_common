@@ -173,7 +173,7 @@ repos:
     rev: v1.14.1                        # matches the mypy version used in CI / the Makefile
     hooks:
       - id: mypy # static checker
-        # mypy behaviour (incl. ignore_missing_imports) comes from pyproject.toml — single source of truth
+        # mypy behaviour comes from the repo's pyproject.toml when present; otherwise mypy defaults apply
         additional_dependencies: [types-PyYAML]  # yaml stubs — silences import-untyped in the isolated hook venv
   - repo: https://github.com/PyCQA/bandit
     rev: 1.7.10   # bandit 1.8+ requires python >= 3.9
@@ -299,7 +299,7 @@ repos:
         stages: [pre-push]
       - id: xacro-check
         name: xacro parse
-        entry: bash -c 'source /opt/ros/noetic/setup.bash 2>/dev/null || { echo "no ROS env, skipping"; exit 0; }; rc=0; for f in "$@"; do xacro "$f" -o /dev/null || rc=1; done; exit $rc' --
+        entry: bash -c 'for s in /opt/ros/*/setup.bash; do . "$s" 2>/dev/null && break; done || true; [ -n "$ROS_DISTRO" ] || { echo "no ROS env, skipping"; exit 0; }; rc=0; for f in "$@"; do xacro "$f" -o /dev/null || rc=1; done; exit $rc' --
         language: system
         pass_filenames: true
         files: \.xacro$
@@ -310,7 +310,7 @@ repos:
       # repo stays clean.
       - id: colcon-build
         name: colcon build
-        entry: bash -c 'source /opt/ros/noetic/setup.bash 2>/dev/null || true; [ -n "$ROS_DISTRO" ] || { echo "no ROS env, skipping"; exit 0; }; colcon build --paths . --build-base "/tmp/colcon-prepush/${PWD##*/}/build" --install-base "/tmp/colcon-prepush/${PWD##*/}/install"'
+        entry: bash -c 'for s in /opt/ros/*/setup.bash; do . "$s" 2>/dev/null && break; done || true; [ -n "$ROS_DISTRO" ] || { echo "no ROS env, skipping"; exit 0; }; colcon build --paths . --build-base "/tmp/colcon-prepush/${PWD##*/}/build" --install-base "/tmp/colcon-prepush/${PWD##*/}/install"'
         language: system
         pass_filenames: false
         always_run: true

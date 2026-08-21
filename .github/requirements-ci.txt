@@ -8,8 +8,8 @@ mypy==1.14.1
 # Pinned binary wheel so the format verdict is host-independent
 # (apt ships v10 on focal, v22+ elsewhere).
 clang-format==22.1.8
-pre-commit
-catkin-lint
-cmakelint
-types-PyYAML
-vcstool
+pre-commit==3.5.0        # last py3.8 line
+catkin-lint==1.6.25
+cmakelint==1.4.3
+types-PyYAML==6.0.12.20241230
+vcstool==0.3.0
