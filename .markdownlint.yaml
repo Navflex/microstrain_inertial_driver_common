@@ -1,0 +1,10 @@
+# Repo markdownlint policy.
+# MD013 (line-length 80): off — the engineering docs carry long LaTeX formulas
+#   and tables that cannot be wrapped meaningfully.
+# MD029 (ordered-list prefix): off — numbered steps interleaved with formula
+#   paragraphs read better with explicit 1..N numbering.
+# MD024: duplicate headings allowed in different sections (siblings_only).
+MD013: false
+MD029: false
+MD024:
+  siblings_only: true

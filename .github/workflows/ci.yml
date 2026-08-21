@@ -1,0 +1,41 @@
+name: CI
+
+# The single CI entry point: triggers, concurrency and draft-skip live here;
+# every job comes from the org's reusable pipelines (Navflex/.github).
+
+on:
+  push:
+    branches: [ develop, main, master, 'release/**', 'integration/**' ]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [ main, master, develop, 'release/**', 'integration/**' ]
+  workflow_dispatch: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  cpp:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    uses: Navflex/.github/.github/workflows/ros1-quality-cpp.yml@main
+    secrets: inherit
+    permissions:
+      contents: read
+
+  hooks:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    uses: Navflex/.github/.github/workflows/ros1-quality-hooks.yml@main
+    permissions:
+      contents: read
+
+  security:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    uses: Navflex/.github/.github/workflows/reusable-security.yml@main
+    permissions:
+      contents: read
+      actions: write          # prune-skipped-runs deletes run shells
+      security-events: write  # optional Security-tab SARIF push

@@ -1,0 +1,15 @@
+# Pipeline toolchain — pinned deps for the org quality workflows (CI installs
+# them with `pip install -r .github/requirements-ci.txt`; repos with a Makefile
+# also get them via `make install`), watched by dependabot (pip ecosystem,
+# directory: /.github). Lives at .github/requirements-ci.txt. Keep py3.8-compatible: the quality workflow
+# runs these inside the noetic-base (focal) container.
+ruff==0.16.1
+mypy==1.14.1
+# Pinned binary wheel so the format verdict is host-independent
+# (apt ships v10 on focal, v22+ elsewhere).
+clang-format==22.1.8
+pre-commit
+catkin-lint
+cmakelint
+types-PyYAML
+vcstool
