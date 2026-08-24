@@ -176,7 +176,7 @@ repos:
     hooks:
       - id: mypy # static checker
         # mypy behaviour comes from the repo's pyproject.toml when present; otherwise mypy defaults apply
-        additional_dependencies: [types-PyYAML]  # yaml stubs — silences import-untyped in the isolated hook venv
+        additional_dependencies: [types-PyYAML==6.0.12.20241230]  # same pin as requirements-ci — the hook env is isolated  # yaml stubs — silences import-untyped in the isolated hook venv
   - repo: https://github.com/PyCQA/bandit
     rev: 1.7.10   # bandit 1.8+ requires python >= 3.9
     hooks:
@@ -308,11 +308,12 @@ repos:
         stages: [pre-push]
 
       # Build (heavy) — runs on `git push`, not on every commit. Source your ROS
-      # env first. Builds the packages in this repo; build artifacts go to /tmp so the
+      # env first. Builds this repo's packages plus any sibling checkouts under
+      # src/ they depend on (same base paths as CI); artifacts go to /tmp so the
       # repo stays clean.
       - id: colcon-build
         name: colcon build
-        entry: bash -c 'for s in /opt/ros/*/setup.bash; do . "$s" 2>/dev/null && break; done || true; [ -n "$ROS_DISTRO" ] || { echo "no ROS env, skipping"; exit 0; }; colcon build --paths . --build-base "/tmp/colcon-prepush/${PWD##*/}/build" --install-base "/tmp/colcon-prepush/${PWD##*/}/install"'
+        entry: bash -c 'for s in /opt/ros/*/setup.bash; do . "$s" 2>/dev/null && break; done || true; [ -n "$ROS_DISTRO" ] || { echo "no ROS env, skipping"; exit 0; }; colcon build --base-paths . src --packages-up-to $(find . -maxdepth 2 -name package.xml -not -path "./src/*" | xargs -r grep -hoPm1 "(?<=<name>)[^<]+" | tr "\n" " ") --build-base "/tmp/colcon-prepush/${PWD##*/}/build" --install-base "/tmp/colcon-prepush/${PWD##*/}/install"'
         language: system
         pass_filenames: false
         always_run: true
