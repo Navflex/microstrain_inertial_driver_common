@@ -144,6 +144,8 @@ repos:
     hooks:
       - id: codespell
         description: catches typos in code, comments and docs.
+        # PnP/solvePnP (OpenCV pose estimation) look like typos to the dictionary.
+        args: [-L, "pnp,PnP"]
 
   - repo: https://github.com/Yelp/detect-secrets
     rev: v1.5.0
@@ -182,11 +184,7 @@ repos:
         # Gate on HIGH-severity findings (no --exit-zero, which would never fail).
         # Lower-severity debt is surfaced by running bandit manually and tracked
         # in a ClickUp subtask, not hidden here.
-        # Scan the whole repo (Python lives in different dirs per package:
-        # scripts/ vs tools/), excluding build outputs. pass_filenames:false
-        # so bandit builds its own recursive list.
-        args: [-r, ., --severity-level, high, -x, './build,./install,./devel,./.git']
-        pass_filenames: false
+        args: [--severity-level, high]  # files come from pre-commit (diff in the gate, all in the radar)
   - repo: https://github.com/igorshubovych/markdownlint-cli
     rev: v0.45.0
     hooks:
@@ -215,7 +213,10 @@ repos:
         name: clang-format
         entry: clang-format -i
         description: a tool to format C/C++/Obj-C code according to a set of style options
-        language: system
+        # Pinned wheel in the hook's own env — an installed git hook does not
+        # inherit any Makefile venv PATH, and host clang-format versions differ.
+        language: python
+        additional_dependencies: ["clang-format==22.1.8"]
         pass_filenames: true
         files: \.(c|cc|cpp|cxx|h|hpp)$
 
@@ -230,7 +231,8 @@ repos:
               echo "No C/C++ files to format"
             fi
           '
-        language: system
+        language: python
+        additional_dependencies: ["clang-format==22.1.8"]
         pass_filenames: false          # builds its own list from git ls-files (tracked files only)
         stages: [manual]
 
