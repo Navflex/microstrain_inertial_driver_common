@@ -20,20 +20,17 @@ permissions:
 
 jobs:
   cpp:
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     uses: Navflex/.github/.github/workflows/ros1-quality-cpp.yml@main
     secrets: inherit
     permissions:
       contents: read
 
   hooks:
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     uses: Navflex/.github/.github/workflows/ros1-quality-hooks.yml@main
     permissions:
       contents: read
 
   security:
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     uses: Navflex/.github/.github/workflows/reusable-security.yml@main
     permissions:
       contents: read
