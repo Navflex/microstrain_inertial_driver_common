@@ -137,7 +137,9 @@ repos:
     hooks:
       - id: yamllint
         # Config from the repo .yamllint (relaxed base): gates real YAML errors
-        # (duplicate keys, syntax) without failing on legacy style.
+        # (duplicate keys, syntax) without failing on legacy style. LLVM-dialect
+        # configs (.clang-format/.clang-tidy: `Yes`, no doc marker) are not ours.
+        exclude: ^\.clang-(format|tidy)$
 
   - repo: https://github.com/codespell-project/codespell
     rev: v2.2.6                         # last py3.8-compatible line
